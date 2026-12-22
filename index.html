@@ -1,36 +1,99 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>评论 | Jason随笔</title>
-  <meta name="description" content="Jason随笔评论" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zihang Yin — Research Papers</title>
+  <meta name="description" content="Research by Zihang Yin on approximate equilibria in multiplayer Blackwell games and the revenue cost of dominant strategies in multi-item auctions.">
+  <meta name="author" content="Zihang Yin">
+  <link rel="canonical" href="https://jason003355.github.io/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="papers.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {"@type":"Person","@id":"https://jason003355.github.io/#author","name":"Zihang Yin"},
+      {"@type":"ScholarlyArticle","name":"Approximate Equilibria in Multiplayer Blackwell Games",
+       "author":{"@id":"https://jason003355.github.io/#author"},"datePublished":"2026-12-22",
+       "version":"1","creativeWorkStatus":"Preprint","sameAs":"https://doi.org/10.5281/zenodo.25523227",
+       "url":"https://jason003355.github.io/papers/blackwell-games.pdf"},
+      {"@type":"ScholarlyArticle","name":"Optimal Multi-Item Auctions and the Cost of Dominant Strategies",
+       "author":{"@id":"https://jason003355.github.io/#author"},"datePublished":"2026-12-21",
+       "version":"2","creativeWorkStatus":"Preprint","sameAs":"https://doi.org/10.5281/zenodo.25480008",
+       "url":"https://jason003355.github.io/papers/multi-item-auctions.pdf"}
+    ]
+  }
+  </script>
 </head>
 <body>
-  <div class="site-shell">
-    <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Jason随笔首页">
-        <span>Jason随笔</span>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="pdf" viewBox="0 0 20 20"><path d="M11.5 2H5a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 5 18h10a1.5 1.5 0 0 0 1.5-1.5V7l-5-5Zm0 0v5h5M7 10.5h6m-6 3h4"/></symbol>
+    <symbol id="external" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></symbol>
+    <symbol id="download" viewBox="0 0 16 16"><path d="M8 1.5v9m-4-4 4 4 4-4M2.5 11v3h11v-3"/></symbol>
+    <symbol id="close" viewBox="0 0 16 16"><path d="m3 3 10 10M3 13 13 3"/></symbol>
+  </svg>
+  <header>
+    <h1><img src="mark.svg" alt="" width="42" height="42">Zihang Yin</h1>
+    <div class="tools">
+      <a class="linkedin" aria-label="LinkedIn" href="https://www.linkedin.com/in/zihang-yin-750849332/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3" fill="currentColor" stroke="none"/><path fill="var(--paper)" stroke="none" d="M5 9h3v10H5zm1.5-5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5ZM10 9h2.9v1.38a3.36 3.36 0 0 1 3.01-1.63c3.21 0 3.59 2.06 3.59 4.75V19h-3v-5c0-1.18 0-2.58-1.62-2.58-1.59 0-1.84 1.23-1.84 2.52V19H10Z"/></svg>
+        <span>LinkedIn</span>
       </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="articles/index.html" aria-current="page">评论</a>
-      </nav>
-    </header>
-
-    <main class="blog-main">
-      <section class="post-list" aria-label="评论列表">
-        <article class="post-preview">
-          <time datetime="2026-04-27">4/27/26</time>
-          <h1>
-            <a href="articles/comments/manus-acquisition-halt.html">
-              <span class="title-run">浅谈 Manus</span><span class="title-run">被收购强制叫停事件</span>
-            </a>
-          </h1>
-          <a class="read-more" href="articles/comments/manus-acquisition-halt.html">Read More</a>
-        </article>
-      </section>
-    </main>
-  </div>
+      <div class="languages" role="group" aria-label="Language" hidden>
+        <button type="button" lang="en" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" lang="zh-CN" data-lang="zh-CN" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <article id="blackwell" aria-labelledby="blackwell-title">
+      <img class="diagram" src="blackwell.svg" alt="" width="320" height="236">
+      <div>
+        <div class="meta">
+          <span data-zh="博弈论">Game theory</span>
+          <time datetime="2026-12-22" data-zh="2026 年 12 月 22 日">December 22, 2026</time>
+        </div>
+        <h2 id="blackwell-title"><a href="papers/blackwell-games.pdf" data-zh="多人 Blackwell 博弈的近似均衡">Approximate Equilibria in Multiplayer Blackwell Games</a></h2>
+        <p data-zh="在无限期博弈中，玩家有时只有一直偏离约定策略才能获利。我用有限步的策略计划证明，当玩家人数和行动集有限、收益有界且 Borel 可测时，Blackwell 博弈存在任意精度的近似纳什均衡。">In an infinite game, a player may gain by deviating forever even when no finite deviation pays. I use finite plans to prove that approximate Nash equilibria exist in Blackwell games with finitely many players, finite action sets and bounded Borel payoffs.</p>
+        <div class="links">
+          <a class="primary" href="papers/blackwell-games.pdf"><svg aria-hidden="true"><use href="#pdf"/></svg><span data-zh="阅读全文" class="long">Read PDF</span><span class="short">PDF</span></a>
+          <a href="https://zenodo.org/records/25523227">Zenodo<svg aria-hidden="true"><use href="#external"/></svg></a>
+          <button type="button" data-cite="blackwell" data-zh="引用" aria-haspopup="dialog" hidden>Cite</button>
+        </div>
+      </div>
+    </article>
+    <article id="auctions" aria-labelledby="auction-title">
+      <img class="diagram" src="auction.svg" alt="" width="320" height="236">
+      <div>
+        <div class="meta">
+          <span data-zh="机制设计">Mechanism design</span>
+          <time datetime="2026-12-21" data-zh="2026 年 12 月 21 日">December 21, 2026</time>
+        </div>
+        <h2 id="auction-title"><a href="papers/multi-item-auctions.pdf" data-zh="最优多物品拍卖与占优策略的代价">Optimal Multi-Item Auctions and the Cost of Dominant Strategies</a></h2>
+        <p data-zh="在估值可加、各项估值独立且在 [0, 1] 上均匀分布的条件下，我构造了使卖家期望收入最大的贝叶斯激励相容拍卖。只要买家和商品的数量均不少于二，要求诚实报价成为占优策略就会严格降低卖家的最高期望收入。">I construct a revenue-maximizing Bayesian auction for additive buyers with independent uniform values on [0, 1]. With at least two buyers and two goods, requiring truthful bidding to be a dominant strategy strictly lowers the seller’s maximum expected revenue.</p>
+        <div class="links">
+          <a class="primary" href="papers/multi-item-auctions.pdf"><svg aria-hidden="true"><use href="#pdf"/></svg><span data-zh="阅读全文" class="long">Read PDF</span><span class="short">PDF</span></a>
+          <a href="https://zenodo.org/records/25480008">Zenodo<svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://arxiv.org/abs/2612.20462">arXiv<svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://zenodo.org/records/25480008/files/Yin-2026-Optimal-Multi-Item-Auctions-Lean-v2.zip?download=1">Lean 4<svg aria-hidden="true"><use href="#download"/></svg></a>
+          <button type="button" data-cite="auctions" data-zh="引用" aria-haspopup="dialog" hidden>Cite</button>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer>© 2026 Zihang Yin</footer>
+  <dialog aria-labelledby="citation-label">
+    <div class="dialog-head">
+      <h3 id="citation-label">BibTeX</h3>
+      <button type="button" id="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <pre tabindex="0" id="bibtex"></pre>
+    <div class="actions">
+      <button type="button" class="primary" id="copy" data-zh="复制引用">Copy citation</button>
+      <span role="status" id="status"></span>
+    </div>
+  </dialog>
+  <script src="papers.js"></script>
 </body>
 </html>
