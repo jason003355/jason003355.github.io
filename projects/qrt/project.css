@@ -1,0 +1,72 @@
+.hero { display: grid; grid-template-columns: 62% 31%; align-items: center; justify-content: space-between; padding: clamp(40px, 6vw, 80px) 0 48px }
+.hero img { width: 100%; height: auto }
+.hero h1 { display: block; font-size: clamp(2.5rem, 4.5vw, 3.9rem); letter-spacing: -.047em; line-height: 1.08; text-wrap: balance }
+.hero p { margin: 20px 0 13px; font-size: clamp(1.04rem, 1.55vw, 1.22rem); line-height: 1.58; color: #465552 }
+.results { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 31px 0; border-block: 1px solid var(--rule); text-align: center }
+.results div + div { border-left: 1px solid var(--rule) }
+dt, .label { font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; color: var(--quiet) }
+dd { margin: 6px 0 0; color: var(--teal); font: 1.36rem/1.2 var(--serif); font-variant-numeric: lining-nums }
+dd strong { font-size: clamp(2rem, 3.5vw, 2.72rem); font-weight: 400; letter-spacing: -.04em }
+.story section { display: grid; grid-template-columns: 27% minmax(0,1fr); gap: 8%; padding: 48px 0; border-bottom: 1px solid var(--rule) }
+.story h2 { font-size: clamp(1.72rem, 2.5vw, 2.2rem); letter-spacing: -.035em; text-wrap: balance }
+.story p { font-size: 1.0625rem; line-height: 1.72; color: #364642 }
+.story p + p { margin-top: 16px }
+.story a, .back { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #8ba79c }
+.story a:hover, .back:hover { text-decoration-color: currentColor }
+.story .note { font-size: .94rem; color: var(--quiet); margin-top: 26px }
+table { border-spacing: 0; width: 100%; font-variant-numeric: tabular-nums; text-align: right; font-size: .935rem; margin: 26px 0 }
+caption { text-align: left; color: var(--teal); font-weight: 600; padding-bottom: 10px }
+td, th { padding: 11px 6px; border-bottom: 1px solid var(--rule) }
+thead { color: var(--quiet); font-size: .9em }
+th { text-align: left; font-weight: 400 }
+thead th:not(:first-child) { text-align: right }
+tfoot th, tfoot td { font-weight: bold; background: #edf1ea; color: var(--teal) }
+.back { display: inline-block; margin: 26px 0 0; font-size: .94rem }
+figure { padding: 24px 26px; margin: 25px 0 0; background: #edf1ea; border-radius: 7px }
+figcaption { font: 1.53rem/1.2 var(--serif); color: var(--teal); letter-spacing: -.02em; margin-bottom: 10px }
+.story figure p { font-size: .93rem; line-height: 1.59 }
+.label { margin: 17px 0 6px; font-size: .7rem; font-weight: bold }
+.samples { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; font: .92rem/1.5 Consolas, monospace; text-align: center }
+.samples div { padding: 6px 0; color: #5d6966; background: #fafbf7; border-radius: 4px }
+.samples span { display: block }
+.samples .match { background: var(--teal); color: white }
+#later .match { background: #aa4824 }
+.control, .steps { display: flex; align-items: center; flex-wrap: wrap; gap: 7px }
+.control { margin: 18px 0 14px; justify-content: space-between; font-size: .92rem; row-gap: 12px }
+.steps span { margin-right: 5px }
+.steps button { border: 1px solid #95a69b; border-radius: 5px; min-width: 38px; min-height: 38px }
+.steps button:hover { border-color: var(--teal) }
+.steps button[aria-pressed="true"] { background: var(--teal); color: white; border-color: var(--teal) }
+output { font-weight: bold; color: var(--teal); font-variant-numeric: tabular-nums }
+:lang(zh-CN) .hero h1 { font-size: clamp(1.86rem,3.5vw,3rem); letter-spacing: .01em; line-height: 1.35 }
+:lang(zh-CN) .story h2 { font-size: 1.66rem }
+:lang(zh-CN) .story p { line-height: 1.84 }
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; padding: 34px 0 26px }
+  .hero img { display: none }
+  .story section { grid-template-columns: 1fr; gap: 16px; padding: 30px 0 }
+  .story p { font-size: 1rem; line-height: 1.65 }
+  .results { padding: 22px 0 }
+  .results div { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-inline: 3px }
+  dt { font-size: .695rem; line-height: 1.35; letter-spacing: .04em; text-wrap: balance }
+  dd { font-size: .94rem }
+  dd strong { display: block; font-size: clamp(1.5rem,5.5vw,2rem) }
+  table { font-size: .85rem }
+  figure { padding: 19px 15px }
+}
+@media (max-width: 545px) {
+  .hero h1 { font-size: clamp(1.9rem,8.4vw,2.65rem) }
+  .hero .links { justify-content: flex-start; gap: 16px }
+  dt { min-height: 2.8em }
+  :lang(zh-CN) dt { min-height: 1.35em; letter-spacing: normal }
+  .story p { font-size: .975rem }
+  td, th { padding: 10px 3px }
+  .samples { font-size: .84rem }
+  .label { font-size: .66rem }
+}
+@media (max-width: 374px) {
+  .hero .links { gap: 12px }
+  table { font-size: .78rem }
+  .steps { gap: 5px }
+  .steps button { min-width: 35px }
+}

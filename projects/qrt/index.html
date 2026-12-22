@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QRT Data Challenge 2026 — Reconstructing Anonymous Portfolios · Zihang Yin</title>
+  <meta name="description" content="How Zihang Yin placed third among 2,078 entries in the 2026 QRT Data Challenge on ENS by matching trading calendars and inferring portfolio weights across four Asian markets.">
+  <meta name="author" content="Zihang Yin">
+  <link rel="canonical" href="https://jason003355.github.io/projects/qrt/">
+  <link rel="icon" href="../../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../papers.css?v=2">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body data-title-zh="QRT 数据挑战赛 2026 · 从匿名数据反推投资组合持仓 · Zihang Yin">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="pdf" viewBox="0 0 20 20"><path d="M11.5 2H5a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 5 18h10a1.5 1.5 0 0 0 1.5-1.5V7l-5-5Zm0 0v5h5M7 10.5h6m-6 3h4"/></symbol>
+    <symbol id="external" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></symbol>
+    <symbol id="download" viewBox="0 0 16 16"><path d="M8 1.5v9m-4-4 4 4 4-4M2.5 11v3h11v-3"/></symbol>
+    <symbol id="close" viewBox="0 0 16 16"><path d="m3 3 10 10M3 13 13 3"/></symbol>
+  </svg>
+  <header>
+    <a class="wordmark" href="../../"><img src="../../mark.svg" alt="" width="42" height="42">Zihang Yin</a>
+    <nav aria-label="Sections">
+      <a href="../../#research" data-zh="研究">Research</a>
+      <a href="../../#projects" data-zh="项目">Projects</a>
+    </nav>
+    <div class="tools">
+      <a class="linkedin" aria-label="LinkedIn" href="https://www.linkedin.com/in/zihang-yin-750849332/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3" fill="currentColor" stroke="none"/><path fill="var(--paper)" stroke="none" d="M5 9h3v10H5zm1.5-5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5ZM10 9h2.9v1.38a3.36 3.36 0 0 1 3.01-1.63c3.21 0 3.59 2.06 3.59 4.75V19h-3v-5c0-1.18 0-2.58-1.62-2.58-1.59 0-1.84 1.23-1.84 2.52V19H10Z"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <div class="languages" role="group" aria-label="Language" hidden>
+        <button type="button" lang="en" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" lang="zh-CN" data-lang="zh-CN" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <div class="meta"><span>QRT Data Challenge</span><time datetime="2026-12" data-zh="2026 年 12 月">December 2026</time></div>
+        <h1 data-zh="从匿名数据反推投资组合持仓">Reconstructing Anonymous Portfolios</h1>
+        <p data-zh="两份投资组合记录指向同一个交易日，收益率却不一样。两次记录之间，仓位发生了什么变化？这成了我解题的起点。">Two snapshots of a portfolio could give different returns for the same day. I wanted to know what had changed in the holdings between those snapshots.</p>
+        <div class="links">
+          <a href="https://challengedata.ens.fr/challenges/167"><span data-zh="ENS 赛题">ENS challenge</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://challengedata.ens.fr/participants/challenges/167/ranking/private"><span data-zh="私榜（需登录）">Leaderboard (sign in)</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://github.com/jason003355/qrt-2026-asset-allocation">GitHub<svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </div>
+      <img src="../../snapshots.svg" alt="" width="320" height="236">
+    </div>
+    <dl class="results">
+      <div><dt data-zh="最终私榜排名">Final private rank</dt><dd><strong data-zh="第 3">3rd</strong> <span data-zh="共 2,078 项">of 2,078</span></dd></div>
+      <div><dt data-zh="私榜方向准确率">Private accuracy</dt><dd><strong>91.65%</strong></dd></div>
+      <div><dt data-zh="提交预测数">Test predictions</dt><dd><strong>31,870</strong></dd></div>
+    </dl>
+    <div class="story">
+      <section>
+        <h2 data-zh="同一天，两种收益">One day, two returns</h2>
+        <div>
+          <p data-zh="在 ENS 平台的 QRT 资产配置比赛中，每一行都给出某个匿名组合过去 20 个交易日的收益、有符号成交量和换手率中位数。我要判断下一个交易日的收益是否为正。">In QRT’s Asset Allocation Performance Forecasting challenge on ENS, each row described an anonymous portfolio. I had 20 trading days of returns and signed volumes, plus median turnover. The task was to say whether the next day’s return would be positive.</p>
+          <p data-zh="我把相互重叠的记录排好顺序，再根据成交量的缺口比对日本、香港、韩国和中国内地的交易日历。31,870 条测试记录中，有 18,430 条的目标日出现在后续窗口里。">I ordered the snapshots by matching overlapping histories. Gaps in trading volume helped me align them with exchange calendars in Japan, Hong Kong, South Korea and mainland China. For 18,430 of the 31,870 test rows, the target day appeared in a later window.</p>
+          <p data-zh="即使对上了日期，后来的记录也可能使用另一套持仓。我把它当成估计原有仓位的一条线索。整个过程用到了事后可见的快照和已经实现的个股收益。91.65% 衡量的是历史重建准确率，实盘中这些信息在下单时还不可见。">Matching a date gave me a clue about the original holdings, but a later snapshot could reflect different weights. I used those later observations and realized stock returns to reconstruct past outcomes. The 91.65% score measures historical reconstruction. A trader placing the order would not have had those inputs.</p>
+          <figure hidden id="demo">
+            <figcaption data-zh="试着对齐两份记录">Try aligning two snapshots</figcaption>
+            <p data-zh="这里用两个虚拟组合的六天收益演示。每列是一天，最新一天在左，单位为基点。改变两份记录相隔的交易日数，比较高亮的三列。">Each column shows one day of returns for two synthetic portfolios, in basis points, newest first. Change the gap in trading days to compare the highlighted three-day blocks.</p>
+            <div class="label" data-zh="较早的记录">Earlier snapshot</div>
+            <div id="earlier" class="samples"></div>
+            <div class="label" data-zh="较晚的记录">Later snapshot</div>
+            <div id="later" class="samples"></div>
+            <div class="control">
+              <div class="steps"><span data-zh="相隔天数">Gap</span>
+                <button type="button" aria-pressed="false">0</button>
+                <button type="button" aria-pressed="false">1</button>
+                <button type="button" aria-pressed="true">2</button>
+                <button type="button" aria-pressed="false">3</button>
+              </div>
+              <div><span data-zh="余弦相似度">Cosine similarity</span> <output id="score" aria-live="polite"></output></div>
+            </div>
+            <p data-zh="相隔两天时最吻合。第一列的 (8, −4) 与较晚记录中第三列的 (7, −4) 接近，后面两列也几乎逐项对上了。">The closest match is two sessions apart. The first pair (8, −4) lines up with (7, −4) in the third column of the later snapshot. The next two pairs nearly coincide too.</p>
+          </figure>
+        </div>
+      </section>
+      <section>
+        <h2 data-zh="反推持仓">Recovering the weights</h2>
+        <div>
+          <p data-zh="同一批股票常常一起涨跌。为了把个股表现和市场共同波动分开，我先把约五年的日收益做指数平滑，用主成分分析找出 15 个共同方向。再回到未经平滑的收益上估计各只股票对这些方向的暴露，剔除共同波动。">Stocks often move together. I smoothed roughly five years of daily stock returns and used principal component analysis to estimate 15 common directions. I went back to the unsmoothed returns to estimate each stock’s exposure and remove those common movements.</p>
+          <p data-zh="不同持仓可能产生几乎相同的收益。有符号成交量提供了第二条线索，换手率则帮助判断两次观察之间仓位能改变多少。我据此估计持仓，再用这些权重加总目标日的个股剩余收益。">Several portfolios could fit the same return history. Signed volume helped distinguish them, and turnover gave me a guide to how far the weights could move. I multiplied the estimated weights by the individual stocks’ residual returns on the target day and summed the contributions.</p>
+          <p data-zh="最难判的是估计收益接近零的那些行。最后一轮修改中，我用 436 个特征做了四轮带岭惩罚的稳健回归，让靠近零的样本权重更高。还单独核对了日本股票价格。香港市场保留原来的方向判断。">Small errors mattered most when the estimated return was close to zero. I gave those cases more weight in four rounds of robust regression with a ridge penalty, using 436 inputs to correct the earlier estimates. I also checked Japanese stock prices separately and kept the original predictions for Hong Kong.</p>
+        </div>
+      </section>
+      <section>
+        <h2 data-zh="历史验证">Historical checks</h2>
+        <div>
+          <p data-zh="我在 2011 至 2015 年间的三组历史留出样本上检验了这套方法。目标日在后续快照中再次出现时，方向判断的准确率高了约 2.93 个百分点。两组的样本构成也有差异，仅凭这次比较很难分清各因素的影响。">I checked the method on three historical holdouts from 2011 to 2015. Accuracy was 2.93 percentage points higher on rows whose target date reappeared. The groups also differed in composition, so the comparison alone does not isolate the effect of overlap.</p>
+          <table>
+            <caption data-zh="按目标日是否再次出现分组">Target date in a later snapshot</caption>
+            <thead><tr><th scope="col" data-zh="再次出现">Reappeared</th><th scope="col" data-zh="行数">Rows</th><th scope="col" data-zh="答对">Correct</th><th scope="col" data-zh="准确率">Accuracy</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-zh="是">Yes</th><td>73,230</td><td>66,871</td><td>91.32%</td></tr>
+              <tr><th scope="row" data-zh="否">No</th><td>66,182</td><td>58,494</td><td>88.38%</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row" data-zh="合计">All rows</th><td>139,412</td><td>125,365</td><td>89.92%</td></tr></tfoot>
+          </table>
+          <p data-zh="最后一次修改改变了 1,828 个判断。其中 977 个从错变对，851 个从对变错，净增 126 个。在最后单独留出的 45,482 行里，净增只有 18 个。由于部分窗口共享交易日，实际可独立比较的信息量小于表中的行数。">The last revision flipped 1,828 decisions. It fixed 977 mistakes and introduced 851, a net gain of 126 correct calls. Just 18 of those net gains came from the final 45,482-row holdout. Some windows share trading days, so the row count overstates the number of independent tests.</p>
+          <p class="note"><span data-zh="早期复现时，我参考了 Ryan Balech 公开的组合重建方法。我的 ">My early experiments drew on Ryan Balech’s work on reconstructing portfolios. My </span><a href="https://github.com/jason003355/qrt-2026-asset-allocation" data-zh="GitHub 项目说明">GitHub notes</a><span data-zh=" 收录了算法伪代码和验证结果。"> include pseudocode and the validation breakdown.</span></p>
+        </div>
+      </section>
+    </div>
+    <a class="back" href="../../#projects" data-zh="← 返回项目">← Back to projects</a>
+  </main>
+  <footer>© 2026 Zihang Yin</footer>
+  <script src="../../language.js"></script>
+  <script src="align.js"></script>
+</body>
+</html>

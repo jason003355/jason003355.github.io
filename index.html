@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Zihang Yin — Research Papers</title>
-  <meta name="description" content="Research by Zihang Yin on approximate equilibria in multiplayer Blackwell games and the revenue cost of dominant strategies in multi-item auctions.">
+  <title>Zihang Yin — Research &amp; Projects</title>
+  <meta name="description" content="Zihang Yin’s research on multiplayer Blackwell games and multi-item auctions, and his portfolio reconstruction project for the 2026 QRT Data Challenge at ENS.">
   <meta name="author" content="Zihang Yin">
   <link rel="canonical" href="https://jason003355.github.io/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="papers.css">
+  <link rel="stylesheet" href="papers.css?v=2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
-      {"@type":"Person","@id":"https://jason003355.github.io/#author","name":"Zihang Yin"},
+      {"@type":"Person","@id":"https://jason003355.github.io/#author","name":"Zihang Yin","url":"https://jason003355.github.io/","sameAs":["https://www.linkedin.com/in/zihang-yin-750849332/"]},
+      {"@type":"CreativeWork","name":"Reconstructing Anonymous Portfolios","author":{"@id":"https://jason003355.github.io/#author"},"url":"https://jason003355.github.io/projects/qrt/"},
       {"@type":"ScholarlyArticle","name":"Approximate Equilibria in Multiplayer Blackwell Games",
        "author":{"@id":"https://jason003355.github.io/#author"},"datePublished":"2026-12-22",
        "version":"1","creativeWorkStatus":"Preprint","sameAs":"https://doi.org/10.5281/zenodo.25523227",
@@ -26,7 +27,7 @@
   }
   </script>
 </head>
-<body>
+<body data-title-zh="Zihang Yin · 研究与项目">
   <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
     <symbol id="pdf" viewBox="0 0 20 20"><path d="M11.5 2H5a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 5 18h10a1.5 1.5 0 0 0 1.5-1.5V7l-5-5Zm0 0v5h5M7 10.5h6m-6 3h4"/></symbol>
     <symbol id="external" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></symbol>
@@ -35,6 +36,10 @@
   </svg>
   <header>
     <h1><img src="mark.svg" alt="" width="42" height="42">Zihang Yin</h1>
+    <nav aria-label="Sections">
+      <a href="#research" data-zh="研究">Research</a>
+      <a href="#projects" data-zh="项目">Projects</a>
+    </nav>
     <div class="tools">
       <a class="linkedin" aria-label="LinkedIn" href="https://www.linkedin.com/in/zihang-yin-750849332/">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3" fill="currentColor" stroke="none"/><path fill="var(--paper)" stroke="none" d="M5 9h3v10H5zm1.5-5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5ZM10 9h2.9v1.38a3.36 3.36 0 0 1 3.01-1.63c3.21 0 3.59 2.06 3.59 4.75V19h-3v-5c0-1.18 0-2.58-1.62-2.58-1.59 0-1.84 1.23-1.84 2.52V19H10Z"/></svg>
@@ -47,6 +52,8 @@
     </div>
   </header>
   <main>
+    <section id="research" aria-labelledby="research-heading">
+    <h2 class="section-label" id="research-heading" data-zh="研究论文">Research</h2>
     <article id="blackwell" aria-labelledby="blackwell-title">
       <img class="diagram" src="blackwell.svg" alt="" width="320" height="236">
       <div>
@@ -54,7 +61,7 @@
           <span data-zh="博弈论">Game theory</span>
           <time datetime="2026-12-22" data-zh="2026 年 12 月 22 日">December 22, 2026</time>
         </div>
-        <h2 id="blackwell-title"><a href="papers/blackwell-games.pdf" data-zh="多人 Blackwell 博弈的近似均衡">Approximate Equilibria in Multiplayer Blackwell Games</a></h2>
+        <h3 class="paper-title" id="blackwell-title"><a href="papers/blackwell-games.pdf" data-zh="多人 Blackwell 博弈的近似均衡">Approximate Equilibria in Multiplayer Blackwell Games</a></h3>
         <p data-zh="在无限期博弈中，玩家有时只有一直偏离约定策略才能获利。我用有限步的策略计划证明，当玩家人数和行动集有限、收益有界且 Borel 可测时，Blackwell 博弈存在任意精度的近似纳什均衡。">In an infinite game, a player may gain by deviating forever even when no finite deviation pays. I use finite plans to prove that approximate Nash equilibria exist in Blackwell games with finitely many players, finite action sets and bounded Borel payoffs.</p>
         <div class="links">
           <a class="primary" href="papers/blackwell-games.pdf"><svg aria-hidden="true"><use href="#pdf"/></svg><span data-zh="阅读全文" class="long">Read PDF</span><span class="short">PDF</span></a>
@@ -70,7 +77,7 @@
           <span data-zh="机制设计">Mechanism design</span>
           <time datetime="2026-12-21" data-zh="2026 年 12 月 21 日">December 21, 2026</time>
         </div>
-        <h2 id="auction-title"><a href="papers/multi-item-auctions.pdf" data-zh="最优多物品拍卖与占优策略的代价">Optimal Multi-Item Auctions and the Cost of Dominant Strategies</a></h2>
+        <h3 class="paper-title" id="auction-title"><a href="papers/multi-item-auctions.pdf" data-zh="最优多物品拍卖与占优策略的代价">Optimal Multi-Item Auctions and the Cost of Dominant Strategies</a></h3>
         <p data-zh="在估值可加、各项估值独立且在 [0, 1] 上均匀分布的条件下，我构造了使卖家期望收入最大的贝叶斯激励相容拍卖。只要买家和商品的数量均不少于二，要求诚实报价成为占优策略就会严格降低卖家的最高期望收入。">I construct a revenue-maximizing Bayesian auction for additive buyers with independent uniform values on [0, 1]. With at least two buyers and two goods, requiring truthful bidding to be a dominant strategy strictly lowers the seller’s maximum expected revenue.</p>
         <div class="links">
           <a class="primary" href="papers/multi-item-auctions.pdf"><svg aria-hidden="true"><use href="#pdf"/></svg><span data-zh="阅读全文" class="long">Read PDF</span><span class="short">PDF</span></a>
@@ -81,6 +88,26 @@
         </div>
       </div>
     </article>
+    </section>
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 class="section-label" id="projects-heading" data-zh="项目">Projects</h2>
+      <article id="qrt" aria-labelledby="qrt-title">
+        <img class="diagram" src="snapshots.svg" alt="" width="320" height="236">
+        <div>
+          <div class="meta">
+            <span>QRT Data Challenge</span>
+            <time datetime="2026-12" data-zh="2026 年 12 月">December 2026</time>
+          </div>
+          <h3 class="paper-title" id="qrt-title"><a href="projects/qrt/" data-zh="从匿名数据反推投资组合持仓">Reconstructing Anonymous Portfolios</a></h3>
+          <p data-zh="我用重叠的 20 日交易记录还原四个亚洲市场的匿名投资组合，在 ENS 平台的 QRT 比赛最终私榜上排名第 3，共 2,078 个参赛条目。91.65% 的方向准确率衡量的是历史重建能力。">I reconstructed the holdings of anonymous portfolios across four Asian markets from overlapping 20-day histories. I placed third out of 2,078 entries on the final ENS private leaderboard, with 91.65% directional accuracy in historical reconstruction.</p>
+          <div class="links">
+            <a class="primary" href="projects/qrt/"><span data-zh="项目复盘">View project</span><span aria-hidden="true">→</span></a>
+            <a href="https://github.com/jason003355/qrt-2026-asset-allocation">GitHub<svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://challengedata.ens.fr/challenges/167"><span data-zh="ENS 赛题">ENS challenge</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </section>
   </main>
   <footer>© 2026 Zihang Yin</footer>
   <dialog aria-labelledby="citation-label">
@@ -94,6 +121,7 @@
       <span role="status" id="status"></span>
     </div>
   </dialog>
-  <script src="papers.js"></script>
+  <script src="language.js"></script>
+  <script src="papers.js?v=2"></script>
 </body>
 </html>
