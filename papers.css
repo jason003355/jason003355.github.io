@@ -155,3 +155,9 @@ section:target { scroll-margin-block-start: 8px }
 @media (max-width: 372px) {
   #qrt .primary { gap: 4px }
 }
+
+.identity p { margin-top: 5px; font-size: .94rem; letter-spacing: .025em; color: var(--quiet) }
+@media (max-width: 800px) {
+  .identity p { margin-top: 3px; font-size: .82rem }
+  .identity ~ .tools { align-self: flex-start }
+}
