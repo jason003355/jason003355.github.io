@@ -117,7 +117,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #edf0e9; paddi
   .long { display: none }
   .short { display: inline }
   .links { gap: 0; justify-content: space-between }
-  #blackwell .links { gap: 18px; justify-content: flex-start }
   .links a, .links button { gap: 3px }
 }
 @media (max-width: 372px) {

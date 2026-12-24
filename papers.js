@@ -1,5 +1,5 @@
 const papers = {
-  blackwell: { key: "Yin2026Blackwell", version: "v1", record: "25523227" },
+  blackwell: { key: "Yin2026Blackwell", version: "v1.1", record: "25572432" },
   auctions: { key: "Yin2026Auctions", version: "v2", record: "25480008" }
 };
 const modal = document.querySelector("dialog");
