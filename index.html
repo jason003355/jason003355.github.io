@@ -196,5 +196,14 @@
   </dialog>
   <script src="language.js"></script>
   <script src="papers.js?v=3"></script>
+  <script>
+    function openBlackwellLink() {
+      if (location.hash !== "#blackwell") return;
+      history.replaceState(history.state, "", location.pathname + location.search);
+      document.getElementById("blackwell").scrollIntoView();
+    }
+    openBlackwellLink();
+    window.addEventListener("hashchange", openBlackwellLink);
+  </script>
 </body>
 </html>
