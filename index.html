@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Zihang Yin — Research &amp; Projects</title>
-  <meta name="description" content="Zihang Yin is an undergraduate at Nankai University. Explore his papers on Blackwell games and multi-item auctions and his QRT portfolio reconstruction project.">
+  <meta name="description" content="Zihang Yin is an undergraduate at Nankai University. Explore his research on Blackwell games and multi-item auctions, LeanSprint for Lean 4 proofs, and his QRT portfolio project.">
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Zihang Yin">
   <meta property="og:title" content="Zihang Yin — Research &amp; Projects">
-  <meta property="og:description" content="Zihang Yin is an undergraduate at Nankai University. Explore his papers on Blackwell games and multi-item auctions and his QRT portfolio reconstruction project.">
+  <meta property="og:description" content="Zihang Yin is an undergraduate at Nankai University. Explore his research on Blackwell games and multi-item auctions, LeanSprint for Lean 4 proofs, and his QRT portfolio project.">
   <meta property="og:url" content="https://jason003355.github.io/">
   <meta name="author" content="Zihang Yin">
   <link rel="canonical" href="https://jason003355.github.io/">
@@ -37,6 +37,18 @@
           "Mechanism design",
           "Quantitative finance"
         ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://jason003355.github.io/#leansprint",
+        "name": "LeanSprint",
+        "author": {
+          "@id": "https://jason003355.github.io/#author"
+        },
+        "description": "An open-source tool that helps AI agents write, compile, and check Lean 4 proofs faster.",
+        "codeRepository": "https://github.com/jason003355/LeanSprint",
+        "license": "https://github.com/jason003355/LeanSprint/blob/main/LICENSE",
+        "programmingLanguage": ["Lean 4", "Python"]
       },
       {
         "@type": "CreativeWork",
@@ -164,6 +176,55 @@
     </section>
     <section id="projects" aria-labelledby="projects-heading">
       <h2 class="section-label" id="projects-heading" data-zh="项目">Projects</h2>
+      <article id="leansprint" aria-labelledby="leansprint-title">
+        <svg class="diagram" viewBox="0 0 320 236" width="320" height="236" role="img" aria-labelledby="build-chart-title">
+          <title id="build-chart-title" data-zh="已编译模块数随时间的变化。编译 660 个模块，LeanSprint 用时 6 分 27 秒，原版 Lean 4 用时 34 分 01 秒。">Modules built over time. LeanSprint finished 660 modules in 6 min 27 s and stock Lean 4 in 34 min 1 s.</title>
+          <path d="M34 59H302M34 131H302M110.6 59V203M187.1 59V203M263.7 59V203" stroke="#a9beb5" stroke-dasharray="1 4" stroke-width="1"/>
+          <path d="M34 59V203H302" stroke="#82a39a" stroke-width="1"/>
+          <g stroke="none" fill="#546b64" font-family="Arial, sans-serif" font-size="13">
+            <g text-anchor="end">
+              <text x="26" y="64">660</text>
+              <text x="26" y="136">330</text>
+              <text x="26" y="208">0</text>
+            </g>
+            <g text-anchor="middle">
+              <text x="34" y="224">0</text>
+              <text x="110.6" y="224">10</text>
+              <text x="187.1" y="224">20</text>
+              <text x="263.7" y="224" data-zh="30 分钟">30 min</text>
+            </g>
+          </g>
+          <path d="M34,203 36.2,202.8 42.7,198.6 56.2,194.1 62.9,190.3 87.4,181.6 100.9,170.7 120.8,162.9 135.3,153 142.1,146.7 161.8,139.1 181,125.1 213.7,108.7 220.2,107 232.8,100.5 237.1,96.7 244.2,93.9 281.4,69.3 294.5,59" stroke="#60877c" stroke-width="1.8"/>
+          <path d="M34,203 37.1,202.8 38,200.2 42.4,183.6 55.7,145.4 61.3,119.2 83.4,59V203H34Z" fill="#74af96" fill-opacity=".12" stroke="none"/>
+          <path d="M34,203 37.1,202.8 38,200.2 42.4,183.6 55.7,145.4 61.3,119.2 83.4,59" stroke="#145d53" stroke-width="2.4"/>
+          <path d="M83.4 59V203M294.5 59V203" stroke="#83a49b" stroke-width="1" stroke-dasharray="3 4"/>
+          <g stroke="#faf9f5" stroke-width="1.8">
+            <circle cx="83.4" cy="59" r="5.2" fill="#d45127"/>
+            <circle cx="294.5" cy="59" r="4.5" fill="#60877c"/>
+          </g>
+          <g stroke="none" fill="#145d53" font-family="Arial, sans-serif" font-size="15" font-weight="600">
+            <text x="83.4" y="19" text-anchor="middle">LeanSprint</text>
+            <text x="300" y="19" text-anchor="end" fill="#536f66">Lean 4</text>
+          </g>
+          <g stroke="none" fill="#162c29" font-family="Georgia, serif" font-size="24">
+            <text x="83.4" y="45" text-anchor="middle">6:27</text>
+            <text x="300" y="45" text-anchor="end">34:01</text>
+          </g>
+        </svg>
+        <div>
+          <div class="meta">
+            <span data-zh="开源软件">Open source</span>
+            <time datetime="2026-12" data-zh="2026 年 12 月">December 2026</time>
+          </div>
+          <h3 class="paper-title" id="leansprint-title"><a href="https://github.com/jason003355/LeanSprint">LeanSprint</a></h3>
+          <p data-zh="我开发了 LeanSprint，帮助 AI 智能体更快地编写、编译和检查 Lean 4 证明。它会复用未改动的证明，省去反复加载 Mathlib 的时间。在已预编译 Mathlib 的环境下，我用 LeanSprint 的可选编译器从头构建了一个含 660 个模块的博弈论项目。耗时从 34 分 01 秒降至 6 分 27 秒（5.27×），3,300 个输出文件逐字节一致。">I built LeanSprint to help AI agents write, compile, and check Lean 4 proofs faster. It reuses unchanged proofs and keeps Mathlib in memory between checks. With Mathlib prebuilt, LeanSprint’s optional compiler cut a cold build of 660 game theory modules from 34 min 1 s to 6 min 27 s (5.27×). All 3,300 output files matched byte for byte.</p>
+          <div class="links">
+            <a class="primary" href="https://github.com/jason003355/LeanSprint"><span class="long" data-zh="在 GitHub 上查看">View on GitHub</span><span class="short">GitHub</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://github.com/jason003355/LeanSprint/releases/download/v0.3.0/LeanSprint-0.3.0.zip"><span data-zh="下载">Download</span><svg aria-hidden="true"><use href="#download"/></svg></a>
+            <a href="https://github.com/jason003355/LeanSprint/blob/main/BENCHMARKS.md"><span data-zh="更多测试">More benchmarks</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
+      </article>
       <article id="qrt" aria-labelledby="qrt-title">
         <img class="diagram" src="snapshots.svg" alt="" width="320" height="236">
         <div>
