@@ -40,7 +40,6 @@
       },
       {
         "@type": "SoftwareSourceCode",
-        "@id": "https://jason003355.github.io/#leansprint",
         "name": "LeanSprint",
         "author": {
           "@id": "https://jason003355.github.io/#author"
@@ -258,13 +257,14 @@
   <script src="language.js"></script>
   <script src="papers.js?v=3"></script>
   <script>
-    function openBlackwellLink() {
-      if (location.hash !== "#blackwell") return;
+    function openArticleLink() {
+      const id = location.hash.slice(1);
+      if (id !== "blackwell" && id !== "leansprint") return;
       history.replaceState(history.state, "", location.pathname + location.search);
-      document.getElementById("blackwell").scrollIntoView();
+      document.getElementById(id).scrollIntoView();
     }
-    openBlackwellLink();
-    window.addEventListener("hashchange", openBlackwellLink);
+    openArticleLink();
+    window.addEventListener("hashchange", openArticleLink);
   </script>
 </body>
 </html>
